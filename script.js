@@ -140,5 +140,5 @@ const query=new URLSearchParams(location.search).get('q');if(query)input.value=q
 input.addEventListener('keydown',event=>{if(event.key!=='Enter')return;event.preventDefault();const term=input.value.trim();if(!term)return;const url=new URL('sofa.html',location.href);url.searchParams.set('q',term);if(document.documentElement.lang==='en')url.searchParams.set('lang','en');location.assign(url.href);});
 })();
 
-// Keep product callouts within their scene on narrow screens.
+
 (() => {const fit=target=>{const spot=target.closest?.('.scene-spot,.hotspot');if(!spot)return;const panel=spot.querySelector('.scene-product,.hotspot-card');if(!panel)return;requestAnimationFrame(()=>{const parent=spot.parentElement.getBoundingClientRect(),anchor=spot.getBoundingClientRect();panel.style.maxWidth=Math.max(120,parent.width-16)+'px';const rect=panel.getBoundingClientRect();const left=Math.max(parent.left+8,Math.min(rect.left,parent.right-rect.width-8));panel.style.left=(left-anchor.left)+'px';panel.style.right='auto';});};['pointerover','focusin','click'].forEach(type=>document.addEventListener(type,e=>fit(e.target)));})();
