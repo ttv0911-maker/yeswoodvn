@@ -38,3 +38,34 @@ if(item&&variants[item]){
   document.querySelector('.purchase .stock').hidden=true;
  }
 }
+
+
+if(item==='lumi'){
+  const productName='Lumi Corduroy Fabric Sofa Bed';
+  document.title=`${productName} | YESWOOD`;
+  document.querySelector('.product-info h1').textContent=productName;
+  document.querySelector('.detail-breadcrumb strong').textContent=productName;
+  const galleryImages=['05-01-sofa.png','06-02-sofa-giuong.png','sofa-look-room.webp','inspire-lounge.webp','inspire-lounge-room.webp'];
+  const thumbs=[...document.querySelectorAll('.gallery-thumb')];
+  thumbs.forEach((button,index)=>{
+    if(index>=galleryImages.length){button.hidden=true;return;}
+    const src=`assets/${galleryImages[index]}`;button.hidden=false;button.dataset.img=src;button.querySelector('img').src=src;button.querySelector('img').alt=`${productName} - ảnh ${index+1}`;
+  });
+  const main=document.querySelector('#main-product-photo');main.src=`assets/${galleryImages[0]}`;main.alt=productName;
+  document.querySelectorAll('.detail-editorial img').forEach((image,index)=>{image.src=`assets/${galleryImages[(index+1)%galleryImages.length]}`;image.alt=`${productName} trong không gian sống`;});
+  const look=document.querySelector('.detail-look .look-image>img');if(look){look.src='assets/sofa-look-room.webp';look.alt='Sofa Lumi trong không gian phòng khách';}
+}
+
+const quantityOutput=document.querySelector('#product-quantity');
+let quantity=Math.max(1,Number(quantityOutput?.value||quantityOutput?.textContent||1));
+document.querySelectorAll('[data-qty]').forEach(button=>button.addEventListener('click',()=>{quantity=Math.max(1,quantity+(button.dataset.qty==='plus'?1:-1));if(quantityOutput)quantityOutput.textContent=String(quantity);}));
+const addButton=document.querySelector('#add-to-cart');
+if(addButton)addButton.addEventListener('click',()=>{
+  const product={id:item||'lumi',name:document.querySelector('.product-info h1')?.textContent||'Sản phẩm YESWOOD',code:document.querySelector('.product-info>small')?.textContent||'',price:22000000,quantity,image:document.querySelector('#main-product-photo')?.getAttribute('src')||''};
+  let cart=[];try{cart=JSON.parse(localStorage.getItem('yeswood-cart')||'[]');}catch{}
+  const existing=cart.find(row=>row.id===product.id);if(existing)existing.quantity+=quantity;else cart.push(product);
+  localStorage.setItem('yeswood-cart',JSON.stringify(cart));
+  const feedback=document.querySelector('#cart-feedback');if(feedback)feedback.textContent=`Đã thêm ${quantity} sản phẩm vào giỏ hàng.`;
+});
+
+if(item==='lumi'){const firstThumb=document.querySelector('.gallery-thumb:not([hidden])');if(firstThumb){firstThumb.classList.add('selected');firstThumb.setAttribute('aria-pressed','true');}}
