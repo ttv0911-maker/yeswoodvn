@@ -1,8 +1,8 @@
 .detail-page{background:#f7f5ee;color:#202a24;font-family:'Be Vietnam Pro',Arial,sans-serif}
-.detail-wrap{max-width:1512px;padding:0 55px;margin:auto}
+.detail-wrap{max-width:1140px;padding:0 55px;margin:auto}
 .detail-breadcrumb{display:flex;flex-wrap:wrap;gap:10px;padding:38px 0 72px;font-size:20px;font-weight:300}.detail-breadcrumb a{color:#66736c}.detail-breadcrumb strong{font-weight:400}
-.product-overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);gap:32px;align-items:start}
-.gallery{display:grid;grid-template-columns:145px minmax(0,1fr);gap:25px;min-width:0}.thumbs{display:flex;flex-direction:column;gap:10px;max-height:760px;overflow-y:auto;padding-right:12px;border-right:1px solid #31543c;scrollbar-width:thin}.gallery-thumb{border:1px solid transparent;padding:0;background:none;cursor:pointer;flex:none}.gallery-thumb.selected{border-color:#07482e}.gallery-thumb img{display:block;width:100%;height:120px;object-fit:cover}.gallery-main{position:relative;aspect-ratio:0.78;background:#e8eee8}.gallery-main>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.gallery-main .favorite{right:20px;top:20px}
+.product-overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);gap:24px;align-items:start}
+.gallery{display:grid;grid-template-columns:90px minmax(0,1fr);gap:25px;min-width:0}.thumbs{display:flex;flex-direction:column;gap:10px;max-height:760px;overflow-y:auto;padding-right:12px;border-right:1px solid #31543c;scrollbar-width:thin}.gallery-thumb{border:1px solid transparent;padding:0;background:none;cursor:pointer;flex:none}.gallery-thumb.selected{border-color:#07482e}.gallery-thumb img{display:block;width:100%;height:90px;object-fit:cover}.gallery-main{position:relative;aspect-ratio:0.78;background:#e8eee8}.gallery-main>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.gallery-main .favorite{right:20px;top:20px}
 .gallery.single-image{grid-template-columns:1fr}.gallery.single-image .gallery-main>img{object-fit:contain}
 .gallery .thumbs[hidden]{display:none}
 .detail-page [hidden]{display:none!important}
