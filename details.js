@@ -34,8 +34,8 @@ if(item&&variants[item]){
   document.querySelector('.product-info>small').hidden=true;
   document.querySelector('.product-info .intro').hidden=true;
   document.querySelector('.detail-accordion').hidden=true;
-  document.querySelector('.purchase>strong').hidden=true;
-  document.querySelector('.purchase .stock').hidden=true;
+  const price=document.querySelector('.detail-price');if(price)price.hidden=true;
+  const purchase=document.querySelector('.purchase');if(purchase)purchase.hidden=true;
  }
 }
 
