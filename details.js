@@ -45,14 +45,14 @@ if(item==='lumi'){
   document.title=`${productName} | YESWOOD`;
   document.querySelector('.product-info h1').textContent=productName;
   document.querySelector('.detail-breadcrumb strong').textContent=productName;
-  const galleryImages=['05-01-sofa.png','06-02-sofa-giuong.png','sofa-look-room.webp','inspire-lounge.webp','inspire-lounge-room.webp'];
+  const galleryImages=['06-02-sofa-giuong.png','05-sofa.png','story-sofa-full.webp','sofa-room-chairs.webp','sofa-look-room.webp'];
   const thumbs=[...document.querySelectorAll('.gallery-thumb')];
   thumbs.forEach((button,index)=>{
     if(index>=galleryImages.length){button.hidden=true;return;}
     const src=`assets/${galleryImages[index]}`;button.hidden=false;button.dataset.img=src;button.querySelector('img').src=src;button.querySelector('img').alt=`${productName} - ảnh ${index+1}`;
   });
   const main=document.querySelector('#main-product-photo');main.src=`assets/${galleryImages[0]}`;main.alt=productName;
-  document.querySelectorAll('.detail-editorial img').forEach((image,index)=>{image.src=`assets/${galleryImages[(index+1)%galleryImages.length]}`;image.alt=`${productName} trong không gian sống`;});
+  const editorialImages=['story-sofa-full.webp','sofa-room-chairs.webp','sofa-look-room.webp'];document.querySelectorAll('.detail-editorial img').forEach((image,index)=>{image.src=`assets/${editorialImages[index]}`;image.alt=`${productName} trong không gian sống`;});
   const look=document.querySelector('.detail-look .look-image>img');if(look){look.src='assets/sofa-look-room.webp';look.alt='Sofa Lumi trong không gian phòng khách';}
 }
 
